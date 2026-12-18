@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart — AlphaShop</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="nav-brand">🛍️ AlphaShop</a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">Products</a>
+        <span id="auth-nav"></span>
+        <a href="/cart.html" class="cart-link">
+          Cart <span id="cart-count" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 style="margin-bottom: 18px;">Your Shopping Cart</h1>
+    <div id="cart-message"></div>
+
+    <div class="cart-layout">
+      <section class="card" id="cart-items">
+        <p>Loading cart...</p>
+      </section>
+
+      <aside class="card" id="checkout-card">
+        <h2 style="margin-bottom: 14px;">Order Summary</h2>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span>FREE</span>
+        </div>
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="summary-total">₹0</span>
+        </div>
+
+        <form id="checkout-form">
+          <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input type="text" id="full-name" required placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" required placeholder="e.g. 9876543210" />
+          </div>
+          <div class="form-group">
+            <label for="address">Delivery Address</label>
+            <textarea id="address" rows="3" required placeholder="House no, Street, City, PIN"></textarea>
+          </div>
+          <button type="submit" id="place-order-btn" class="btn btn-primary" style="width: 100%;">
+            Place Order
+          </button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    AlphaShop • Built for CodeAlpha Full Stack Development Internship
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account — AlphaShop</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="nav-brand">🛍️ AlphaShop</a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">Products</a>
+        <span id="auth-nav"></span>
+        <a href="/cart.html" class="cart-link">
+          Cart <span id="cart-count" class="badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Shown when NOT logged in -->
+    <section id="auth-section" class="auth-wrapper" style="display: none;">
+      <div class="card">
+        <div class="tabs">
+          <button id="show-login-tab" class="tab-btn active" type="button">Login</button>
+          <button id="show-register-tab" class="tab-btn" type="button">Register</button>
+        </div>
+
+        <div id="auth-message"></div>
+
+        <!-- Login Form -->
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required placeholder="Enter password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" style="display: none;">
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" required placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password (min 6 characters)</label>
+            <input type="password" id="reg-password" minlength="6" required placeholder="Create password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Shown when logged in -->
+    <section id="account-section" style="display: none;">
+      <div class="card" style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h1 id="account-name">Welcome</h1>
+          <p id="account-email" style="color: var(--muted);"></p>
+        </div>
+        <a href="/" class="btn btn-primary">Continue Shopping</a>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom: 16px;">My Order History</h2>
+        <div id="orders-list">
+          <p>Loading orders...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    AlphaShop • Built for CodeAlpha Full Stack Development Internship
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

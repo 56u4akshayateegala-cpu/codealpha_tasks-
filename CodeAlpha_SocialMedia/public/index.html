@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlphaSocial — Mini Social Media</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="nav-brand">💬 AlphaSocial</a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link active">Feed</a>
+        <span id="auth-nav"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="feed-layout">
+      <!-- Left Column: Composer & Posts Feed -->
+      <section>
+        <div id="composer-card" class="card composer" style="display: none;">
+          <form id="post-form">
+            <textarea
+              id="post-content"
+              maxlength="500"
+              placeholder="What's on your mind? Share an update..."
+              required
+            ></textarea>
+            <div class="composer-footer">
+              <span id="char-count" style="font-size: 0.85rem; color: var(--muted);">0 / 500</span>
+              <button type="submit" class="btn btn-primary">Publish Post</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="guest-banner" class="card" style="display: none;">
+          <h3 style="margin-bottom: 6px;">Join AlphaSocial 👋</h3>
+          <p style="color: var(--muted); margin-bottom: 12px;">
+            Log in or create an account to publish posts, like, comment, and follow people.
+          </p>
+          <a href="/login.html" class="btn btn-primary btn-sm">Login / Register</a>
+        </div>
+
+        <div class="tabs">
+          <button id="tab-all" class="tab-btn active" type="button">All Posts</button>
+          <button id="tab-following" class="tab-btn" type="button">Following</button>
+        </div>
+
+        <div id="posts-list">
+          <div class="card"><p>Loading feed...</p></div>
+        </div>
+      </section>
+
+      <!-- Right Column: Community & Follow System -->
+      <aside class="card">
+        <h3 style="margin-bottom: 12px;">People to Follow</h3>
+        <div id="people-list">
+          <p style="color: var(--muted);">Loading people...</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    AlphaSocial • Built for CodeAlpha Full Stack Development Internship
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/feed.js"></script>
+</body>
+</html>

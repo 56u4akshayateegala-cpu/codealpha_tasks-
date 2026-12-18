@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meeting Room — AlphaMeet</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="room-shell">
+    <header class="room-topbar">
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <a href="/" class="nav-brand">🎥 AlphaMeet</a>
+        <strong id="room-title">Meeting Room</strong>
+        <button id="copy-code-btn" class="pill-badge" type="button" title="Copy Room Code" style="cursor: pointer; color: var(--text);">
+          Code: <span id="room-code-text">------</span> 📋
+        </button>
+        <span class="pill-badge pill-encrypted">🔒 AES-GCM Encrypted</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span id="participant-count" class="pill-badge">👥 1 in room</span>
+        <a href="/" class="btn btn-danger btn-sm">Leave</a>
+      </div>
+    </header>
+
+    <div class="room-main">
+      <!-- Left/Center: Video Grid + Shared Whiteboard -->
+      <section class="stage-area">
+        <div id="video-grid" class="video-grid">
+          <div class="video-tile" id="local-tile">
+            <video id="local-video" autoplay muted playsinline></video>
+            <div class="video-label" id="local-label">You</div>
+          </div>
+        </div>
+
+        <div id="whiteboard-area" class="whiteboard-area">
+          <div class="wb-toolbar">
+            <label style="font-size: 0.85rem;">Color:</label>
+            <input type="color" id="wb-color" value="#1e293b" />
+            <label style="font-size: 0.85rem;">Size:</label>
+            <select id="wb-size" style="padding: 4px 8px; border-radius: 6px;">
+              <option value="3">Thin</option>
+              <option value="6" selected>Medium</option>
+              <option value="12">Thick</option>
+            </select>
+            <button id="wb-eraser" class="btn btn-outline btn-sm" type="button">Eraser</button>
+            <button id="wb-clear" class="btn btn-danger btn-sm" type="button">Clear Board</button>
+          </div>
+          <canvas id="whiteboard-canvas"></canvas>
+        </div>
+
+        <div class="controls-bar">
+          <button id="mic-btn" class="ctrl-btn" type="button">🎤 Mute</button>
+          <button id="cam-btn" class="ctrl-btn" type="button">📷 Cam Off</button>
+          <button id="share-btn" class="ctrl-btn" type="button">🖥️ Share Screen</button>
+          <button id="wb-toggle-btn" class="ctrl-btn" type="button">🎨 Whiteboard</button>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Encrypted Chat & File Sharing -->
+      <aside class="room-sidebar">
+        <div class="sidebar-header">
+          <span>💬 Encrypted Chat & Files</span>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+          <div class="chat-msg">
+            <div class="chat-msg-meta">System</div>
+            Messages and shared files in this room are encrypted with AES-GCM before leaving your browser.
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <form id="chat-form" class="chat-row">
+            <input type="text" id="chat-input" placeholder="Send encrypted message..." required />
+            <button type="submit" class="btn btn-primary btn-sm">Send</button>
+          </form>
+
+          <div class="chat-row" style="align-items: center; justify-content: space-between;">
+            <label for="file-input" class="btn btn-outline btn-sm" style="width: 100%;">
+              📎 Share Encrypted File (max 5 MB)
+            </label>
+            <input type="file" id="file-input" style="display: none;" />
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/room.js"></script>
+</body>
+</html>
